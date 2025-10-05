@@ -1,6 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Tabs } from 'expo-router';
-import React from 'react';
 import { Platform } from 'react-native';
 
 import { Colors } from '@/constants/Colors';
@@ -59,7 +58,7 @@ export default function TabLayout() {
       <Tabs.Screen
         name="index"
         options={{
-          title: 'Home',
+          title: 'หน้าแรก',
           tabBarIcon: ({ color, focused }) => (
             <Ionicons 
               name={focused ? 'home' : 'home-outline'} 
@@ -72,7 +71,7 @@ export default function TabLayout() {
       <Tabs.Screen
         name="Apps"
         options={{
-          title: 'Apps',
+          title: 'แอป',
           tabBarIcon: ({ color, focused }) => (
             <Ionicons 
               name={focused ? 'apps' : 'apps-outline'} 
@@ -85,7 +84,7 @@ export default function TabLayout() {
       <Tabs.Screen
         name="cart"
         options={{
-          title: 'Cart',
+          title: 'ตะกร้า',
           tabBarIcon: ({ color, focused }) => (
             <Ionicons 
               name={focused ? 'cart' : 'cart-outline'} 
@@ -98,7 +97,7 @@ export default function TabLayout() {
       <Tabs.Screen
         name="profile"
         options={{
-          title: 'Profile',
+          title: 'โปรไฟล์',
           tabBarIcon: ({ color, focused }) => (
             <Ionicons 
               name={focused ? 'person' : 'person-outline'} 

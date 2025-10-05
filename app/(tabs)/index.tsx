@@ -3,7 +3,6 @@ import { Colors } from '@/constants/Colors';
 import { useColorScheme } from '@/hooks/useColorScheme';
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
-import React from 'react';
 import {
   Dimensions,
   Image,
@@ -26,14 +25,14 @@ interface CategoryItem {
 }
 
 const categories: CategoryItem[] = [
-  { id: '1', title: 'Game Cards', icon: 'game-controller', color: '#FF6B6B' },
-  { id: '2', title: 'Gift Cards', icon: 'gift', color: '#4ECDC4' },
-  { id: '3', title: 'CD-Keys', icon: 'key', color: '#45B7D1' },
-  { id: '4', title: 'Console Cards', icon: 'tv', color: '#96CEB4' },
-  { id: '5', title: 'Shopping', icon: 'bag', color: '#FFEAA7' },
-  { id: '6', title: 'Music', icon: 'musical-notes', color: '#DDA0DD' },
-  { id: '7', title: 'Game Top Up', icon: 'card', color: '#98D8C8' },
-  { id: '8', title: 'Mobile Recharge', icon: 'phone-portrait', color: '#F7DC6F' },
+  { id: '1', title: 'การ์ดเกม', icon: 'game-controller', color: '#FF6B6B' },
+  { id: '2', title: 'การ์ดของขวัญ', icon: 'gift', color: '#4ECDC4' },
+  { id: '3', title: 'ซีดี-คีย์', icon: 'key', color: '#45B7D1' },
+  { id: '4', title: 'การ์ดคอนโซล', icon: 'tv', color: '#96CEB4' },
+  { id: '5', title: 'ช้อปปิ้ง', icon: 'bag', color: '#FFEAA7' },
+  { id: '6', title: 'เพลง', icon: 'musical-notes', color: '#DDA0DD' },
+  { id: '7', title: 'เติมเกม', icon: 'card', color: '#98D8C8' },
+  { id: '8', title: 'เติมเงินมือถือ', icon: 'phone-portrait', color: '#F7DC6F' },
 ];
 
 export default function HomeScreen() {
@@ -59,7 +58,7 @@ export default function HomeScreen() {
     <SafeAreaView style={[styles.container, { backgroundColor: colors.background }]}>
       <ScrollView
         showsVerticalScrollIndicator={false}
-        contentContainerStyle={{ paddingTop: 30, paddingBottom: 120 }} // Add top padding for status bar spacing
+        contentContainerStyle={{ paddingTop: 50, paddingBottom: 120 }} // Add top padding for status bar spacing
       >
         {/* Promotional Banner */}
         <TouchableOpacity style={[styles.banner, { backgroundColor: colors.primary }]}>
@@ -78,7 +77,7 @@ export default function HomeScreen() {
           <Ionicons name="search" size={20} color={colors.placeholder} />
           <TextInput
             style={[styles.searchInput, { color: colors.text }]}
-            placeholder="Search for games, cards, and more..."
+            placeholder="ค้นหาเกม, การ์ด และอื่นๆ..."
             placeholderTextColor={colors.placeholder}
           />
           <TouchableOpacity>
@@ -89,7 +88,7 @@ export default function HomeScreen() {
         {/* Categories Grid */}
         <View style={styles.section}>
           <View style={styles.sectionHeader}>
-            <Text style={[styles.sectionTitle, { color: colors.text }]}>Categories</Text>
+            <Text style={[styles.sectionTitle, { color: colors.text }]}>หมวดหมู่</Text>
           </View>
           <View style={styles.categoriesGrid}>
             {categories.map((item) => (
@@ -100,8 +99,8 @@ export default function HomeScreen() {
 
         {/* Special Deals */}
         <SpecialDealsComponent 
-          title="Special Deals"
-          subtitle="Discover amazing deals and discounts on your favorite games!"
+          title="ข้อเสนอพิเศษ"
+          subtitle="ค้นพบดีลสุดคุ้มและส่วนลดในเกมโปรดของคุณ!"
           maxItems={5}
           showNavigationButtons={false}
           cardWidth={160}
@@ -111,20 +110,20 @@ export default function HomeScreen() {
         {/* Quick Actions */}
         <View style={styles.section}>
           <View style={styles.sectionHeader}>
-            <Text style={[styles.sectionTitle, { color: colors.text }]}>Quick Actions</Text>
+            <Text style={[styles.sectionTitle, { color: colors.text }]}>การกระทำด่วน</Text>
           </View>
           <View style={styles.quickActions}>
             <TouchableOpacity style={[styles.quickAction, { backgroundColor: colors.surface }]}>
               <Ionicons name="wallet" size={24} color={colors.primary} />
-              <Text style={[styles.quickActionText, { color: colors.text }]}>My Wallet</Text>
+              <Text style={[styles.quickActionText, { color: colors.text }]}>กระเป๋าเงินของฉัน</Text>
             </TouchableOpacity>
             <TouchableOpacity style={[styles.quickAction, { backgroundColor: colors.surface }]}>
               <Ionicons name="receipt" size={24} color={colors.primary} />
-              <Text style={[styles.quickActionText, { color: colors.text }]}>Orders</Text>
+              <Text style={[styles.quickActionText, { color: colors.text }]}>คำสั่งซื้อ</Text>
             </TouchableOpacity>
             <TouchableOpacity style={[styles.quickAction, { backgroundColor: colors.surface }]}>
               <Ionicons name="headset" size={24} color={colors.primary} />
-              <Text style={[styles.quickActionText, { color: colors.text }]}>Support</Text>
+              <Text style={[styles.quickActionText, { color: colors.text }]}>ฝ่ายสนับสนุน</Text>
             </TouchableOpacity>
           </View>
         </View>

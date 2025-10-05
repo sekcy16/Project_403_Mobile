@@ -1,12 +1,16 @@
 import { Colors } from '@/constants/Colors';
 import { useColorScheme } from '@/hooks/useColorScheme';
 import { Feather, MaterialCommunityIcons } from '@expo/vector-icons';
-import React, { useState } from 'react';
+import { useRouter } from 'expo-router';
+import { useState } from 'react';
 import {
+  Alert,
+  Modal,
   SafeAreaView,
   ScrollView,
   StyleSheet,
   Text,
+  TextInput,
   TouchableOpacity,
   View,
 } from 'react-native';
@@ -14,7 +18,39 @@ import {
 export default function ProfileScreen() {
   const colorScheme = useColorScheme();
   const colors = Colors[colorScheme ?? 'light'];
+  const router = useRouter();
   const [pressedIndex, setPressedIndex] = useState<number | null>(null);
+  const [showEditModal, setShowEditModal] = useState(false);
+  const [editEmail, setEditEmail] = useState('gmail@gmail.com');
+  const [editPhone, setEditPhone] = useState('XXX-XXXX-XXX');
+
+  const handleMenuPress = (index: number, label: string) => {
+    if (label === 'ออกจากระบบ') {
+      Alert.alert(
+        'ออกจากระบบ',
+        'คุณต้องการออกจากระบบหรือไม่?',
+        [
+          { text: 'ยกเลิก', style: 'cancel' },
+          { 
+            text: 'ออกจากระบบ', 
+            style: 'destructive',
+            onPress: () => router.replace('/auth')
+          }
+        ]
+      );
+    } else {
+      console.log(`กดเมนู: ${label}`);
+    }
+  };
+
+  const handleEditProfile = () => {
+    setShowEditModal(true);
+  };
+
+  const handleSaveProfile = () => {
+    setShowEditModal(false);
+    Alert.alert('สำเร็จ', 'บันทึกข้อมูลเรียบร้อยแล้ว');
+  };
 
   const MENU: {
     label: string;
@@ -33,6 +69,7 @@ export default function ProfileScreen() {
     { label: 'เกี่ยวกับของฉัน', iconType: 'feather', icon: 'info' },
     { label: 'การตั้งค่าของฉัน', iconType: 'feather', icon: 'settings' },
     { label: 'การแจ้งเตือน', iconType: 'feather', icon: 'bell' },
+    { label: 'ออกจากระบบ', iconType: 'feather', icon: 'log-out' },
   ];
 
   return (
@@ -76,7 +113,11 @@ export default function ProfileScreen() {
           <View style={styles.personalInfo}>
             <View style={styles.sectionHeader}>
               <Text style={[styles.sectionTitle, { color: colors.text }]}>ข้อมูลผู้ใช้</Text>
-              <TouchableOpacity style={[styles.editButtonSmall, { backgroundColor: colors.background, borderColor: colors.border }]} activeOpacity={0.7}>
+              <TouchableOpacity 
+                style={[styles.editButtonSmall, { backgroundColor: colors.background, borderColor: colors.border }]} 
+                activeOpacity={0.7}
+                onPress={handleEditProfile}
+              >
                 <Feather name="edit-2" size={14} color={colors.text} />
               </TouchableOpacity>
             </View>
@@ -136,6 +177,7 @@ export default function ProfileScreen() {
               ]}
               onPressIn={() => setPressedIndex(idx)}
               onPressOut={() => setPressedIndex(null)}
+              onPress={() => handleMenuPress(idx, item.label)}
             >
               <View style={styles.menuLeft}>
                 {item.iconType === 'feather' ? (
@@ -169,6 +211,70 @@ export default function ProfileScreen() {
 
         <View style={{ height: 28 }} />
       </ScrollView>
+
+      {/* Edit Profile Modal */}
+      <Modal
+        visible={showEditModal}
+        transparent={true}
+        animationType="slide"
+        onRequestClose={() => setShowEditModal(false)}
+      >
+        <View style={styles.modalOverlay}>
+          <View style={[styles.modalContent, { backgroundColor: colors.surface }]}>
+            <View style={styles.modalHeader}>
+              <Text style={[styles.modalTitle, { color: colors.text }]}>แก้ไขข้อมูลส่วนตัว</Text>
+              <TouchableOpacity 
+                onPress={() => setShowEditModal(false)}
+                style={styles.closeButton}
+              >
+                <Feather name="x" size={24} color={colors.text} />
+              </TouchableOpacity>
+            </View>
+
+            <View style={styles.modalBody}>
+              <View style={styles.inputGroup}>
+                <Text style={[styles.inputLabel, { color: colors.text }]}>อีเมล</Text>
+                <TextInput
+                  style={[styles.input, { backgroundColor: colors.background, borderColor: colors.border, color: colors.text }]}
+                  value={editEmail}
+                  onChangeText={setEditEmail}
+                  placeholder="กรอกอีเมลของคุณ"
+                  placeholderTextColor={colors.placeholder}
+                  keyboardType="email-address"
+                />
+              </View>
+
+              <View style={styles.inputGroup}>
+                <Text style={[styles.inputLabel, { color: colors.text }]}>เบอร์โทรศัพท์</Text>
+                <TextInput
+                  style={[styles.input, { backgroundColor: colors.background, borderColor: colors.border, color: colors.text }]}
+                  value={editPhone}
+                  onChangeText={setEditPhone}
+                  placeholder="กรอกเบอร์โทรศัพท์ของคุณ"
+                  placeholderTextColor={colors.placeholder}
+                  keyboardType="phone-pad"
+                />
+              </View>
+            </View>
+
+            <View style={styles.modalFooter}>
+              <TouchableOpacity 
+                style={[styles.cancelButton, { borderColor: colors.border }]}
+                onPress={() => setShowEditModal(false)}
+              >
+                <Text style={[styles.cancelButtonText, { color: colors.text }]}>ยกเลิก</Text>
+              </TouchableOpacity>
+              
+              <TouchableOpacity 
+                style={[styles.saveButton, { backgroundColor: colors.primary }]}
+                onPress={handleSaveProfile}
+              >
+                <Text style={styles.saveButtonText}>บันทึก</Text>
+              </TouchableOpacity>
+            </View>
+          </View>
+        </View>
+      </Modal>
     </SafeAreaView>
   );
 }
@@ -179,7 +285,7 @@ const styles = StyleSheet.create({
   container: { flex: 1 },
   scroll: {
     paddingHorizontal: 14,
-    paddingTop: 20,
+    paddingTop: 50,
     paddingBottom: 100, // เพิ่ม padding ด้านล่างเพื่อไม่ให้ Nav Bar ทับ
   },
 
@@ -392,5 +498,86 @@ const styles = StyleSheet.create({
   menuLabel: {
     fontSize: 14,
     fontWeight: '500',
+  },
+
+  // Modal styles
+  modalOverlay: {
+    flex: 1,
+    backgroundColor: 'rgba(0, 0, 0, 0.5)',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  modalContent: {
+    width: '90%',
+    borderRadius: 20,
+    padding: 24,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 10 },
+    shadowOpacity: 0.25,
+    shadowRadius: 20,
+    elevation: 10,
+  },
+  modalHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 24,
+  },
+  modalTitle: {
+    fontSize: 20,
+    fontWeight: 'bold',
+  },
+  closeButton: {
+    width: 32,
+    height: 32,
+    borderRadius: 16,
+    backgroundColor: 'rgba(0, 0, 0, 0.1)',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  modalBody: {
+    marginBottom: 24,
+  },
+  inputGroup: {
+    marginBottom: 20,
+  },
+  inputLabel: {
+    fontSize: 16,
+    fontWeight: '600',
+    marginBottom: 8,
+  },
+  input: {
+    borderWidth: 1,
+    borderRadius: 12,
+    paddingHorizontal: 16,
+    paddingVertical: 14,
+    fontSize: 16,
+  },
+  modalFooter: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    gap: 12,
+  },
+  cancelButton: {
+    flex: 1,
+    borderWidth: 1,
+    borderRadius: 12,
+    paddingVertical: 14,
+    alignItems: 'center',
+  },
+  cancelButtonText: {
+    fontSize: 16,
+    fontWeight: '600',
+  },
+  saveButton: {
+    flex: 1,
+    borderRadius: 12,
+    paddingVertical: 14,
+    alignItems: 'center',
+  },
+  saveButtonText: {
+    color: '#FFFFFF',
+    fontSize: 16,
+    fontWeight: '600',
   },
 });

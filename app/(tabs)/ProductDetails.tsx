@@ -2,7 +2,6 @@ import { Colors } from '@/constants/Colors';
 import { useColorScheme } from '@/hooks/useColorScheme';
 import { Ionicons } from '@expo/vector-icons';
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import React from 'react';
 import {
     Image,
     ScrollView,
@@ -20,62 +19,62 @@ import {
 // Helper functions for product descriptions and features
 const getProductDescription = (category: string, title: string): string => {
     if (title.toLowerCase().includes('windows 11')) {
-        return "Windows 11 Pro is an operating system for businesses and power users, offering all Home edition features plus enhanced security, management tools, and virtualization capabilities like BitLocker and Hyper-V.";
+        return "Windows 11 Pro เป็นระบบปฏิบัติการสำหรับธุรกิจและผู้ใช้ขั้นสูง มีฟีเจอร์ทั้งหมดของ Home edition พร้อมความปลอดภัยเพิ่มเติม เครื่องมือจัดการ และความสามารถในการสร้างเสมือนเช่น BitLocker และ Hyper-V";
     } else if (category === 'Antivirus') {
-        return "Advanced security solution providing comprehensive protection against malware, viruses, and cyber threats with real-time monitoring and automatic updates.";
+        return "โซลูชันความปลอดภัยขั้นสูงที่ให้การป้องกันครอบคลุมต่อมัลแวร์ ไวรัส และภัยคุกคามทางไซเบอร์ด้วยการตรวจสอบแบบเรียลไทม์และการอัปเดตอัตโนมัติ";
     } else if (category === 'Creative Software') {
-        return "Professional creative suite offering industry-leading tools for design, video editing, photography, and digital content creation.";
+        return "ชุดซอฟต์แวร์สร้างสรรค์ระดับมืออาชีพที่มีเครื่องมือชั้นนำในอุตสาหกรรมสำหรับการออกแบบ การตัดต่อวิดีโอ การถ่ายภาพ และการสร้างเนื้อหาดิจิทัล";
     } else if (category === 'Office Software') {
-        return "Complete productivity suite with word processing, spreadsheets, presentations, and collaboration tools for business and personal use.";
+        return "ชุดซอฟต์แวร์เพิ่มผลิตภาพที่สมบูรณ์ด้วยการประมวลผลคำ สเปรดชีต การนำเสนอ และเครื่องมือการทำงานร่วมกันสำหรับธุรกิจและการใช้งานส่วนบุคคล";
     } else if (category === 'Audio Software') {
-        return "Professional audio software providing advanced voice modification and audio enhancement capabilities for gaming and content creation.";
+        return "ซอฟต์แวร์เสียงระดับมืออาชีพที่ให้ความสามารถในการปรับแต่งเสียงขั้นสูงและการปรับปรุงเสียงสำหรับการเล่นเกมและการสร้างเนื้อหา";
     } else {
-        return "Professional software solution designed to enhance productivity and provide advanced features for users.";
+        return "โซลูชันซอฟต์แวร์ระดับมืออาชีพที่ออกแบบมาเพื่อเพิ่มผลิตภาพและให้ฟีเจอร์ขั้นสูงสำหรับผู้ใช้";
     }
 };
 
 const getProductFeatures = (category: string): string[] => {
     if (category === 'Software License') {
         return [
-            "Enhanced Security Features",
-            "Business Management Tools", 
-            "Virtualization Support",
-            "AI-Powered Assistance"
+            "ฟีเจอร์ความปลอดภัยขั้นสูง",
+            "เครื่องมือจัดการธุรกิจ", 
+            "การสนับสนุนเสมือนจริง",
+            "ความช่วยเหลือที่ขับเคลื่อนด้วย AI"
         ];
     } else if (category === 'Antivirus') {
         return [
-            "Real-time Protection",
-            "Malware Detection",
-            "Firewall Security",
-            "Automatic Updates"
+            "การป้องกันแบบเรียลไทม์",
+            "การตรวจจับมัลแวร์",
+            "ความปลอดภัยไฟร์วอลล์",
+            "การอัปเดตอัตโนมัติ"
         ];
     } else if (category === 'Creative Software') {
         return [
-            "Professional Design Tools",
-            "Video Editing Suite",
-            "Cloud Storage",
-            "Creative Templates"
+            "เครื่องมือออกแบบระดับมืออาชีพ",
+            "ชุดตัดต่อวิดีโอ",
+            "พื้นที่เก็บข้อมูลบนคลาวด์",
+            "เทมเพลตสร้างสรรค์"
         ];
     } else if (category === 'Office Software') {
         return [
-            "Word Processing",
-            "Spreadsheet Tools",
-            "Presentation Suite",
-            "Cloud Integration"
+            "การประมวลผลคำ",
+            "เครื่องมือสเปรดชีต",
+            "ชุดการนำเสนอ",
+            "การรวมระบบคลาวด์"
         ];
     } else if (category === 'Audio Software') {
         return [
-            "Voice Modulation",
-            "Real-time Effects",
-            "Background Noise Removal",
-            "Multiple Voice Presets"
+            "การปรับแต่งเสียง",
+            "เอฟเฟกต์แบบเรียลไทม์",
+            "การกำจัดเสียงรบกวนพื้นหลัง",
+            "เสียงที่ตั้งไว้ล่วงหน้าหลายแบบ"
         ];
     } else {
         return [
-            "Professional Features",
-            "Easy to Use Interface",
-            "Regular Updates",
-            "Customer Support"
+            "ฟีเจอร์ระดับมืออาชีพ",
+            "อินเทอร์เฟซที่ใช้งานง่าย",
+            "การอัปเดตเป็นประจำ",
+            "การสนับสนุนลูกค้า"
         ];
     }
 };
@@ -106,26 +105,30 @@ function MainScreen() {
 
     return (
         <SafeAreaView style={[styles.container, { backgroundColor: colors.background }]} edges={['top', 'left', 'right']}>
+            {/* Fixed Header */}
+            <View style={[styles.fixedHeader, { backgroundColor: colors.surface }]}>
+                <TouchableOpacity onPress={handleBack} style={styles.iconBtn}>
+                    <Ionicons name="chevron-back" size={24} color={colors.primary} />
+                </TouchableOpacity>
+                
+                <View style={styles.headerTitleContainer}>
+                    <Text style={[styles.headerTitle, { color: colors.text }]}>รายละเอียดสินค้า</Text>
+                </View>
+                
+                <TouchableOpacity onPress={handleFavorite} style={styles.iconBtn}>
+                    <Ionicons name="heart-outline" size={22} color={colors.primary} />
+                </TouchableOpacity>
+            </View>
+
             <ScrollView
                 contentContainerStyle={[
                     styles.scroll,
                     { paddingBottom: 100 + insets.bottom },
-                ]}>
-                {/* 🔹 Header (BG + ปุ่ม + รูป + ข้อความ) */}
+                ]}
+                showsVerticalScrollIndicator={false}
+            >
+                {/* 🔹 Product Content (without header) */}
                 <View style={[styles.headerBG, { backgroundColor: colors.surface }]}>
-                    {/* Header */}
-                    <View style={styles.header}>
-                        <TouchableOpacity onPress={handleBack} style={styles.iconBtn}>
-                            <Ionicons name="chevron-back" size={26} color="#2C3E50" />
-                        </TouchableOpacity>
-
-                        <Text style={styles.headerTitle}>Product Details</Text>
-
-                        <TouchableOpacity onPress={handleFavorite} style={styles.iconBtn}>
-                            <Ionicons name="heart-outline" size={22} color="#2C3E50" />
-                        </TouchableOpacity>
-                    </View>
-
                     {/* 🔹 Row: รูปซ้าย + ข้อความขวา */}
                     <View style={styles.headerContent}>
                         <View style={styles.productImageContainer}>
@@ -138,7 +141,7 @@ function MainScreen() {
                         </View>
 
                         <View style={styles.headerInfo}>
-                            <Text style={[styles.title, { color: colors.text }]}>{productData.title}</Text>
+                            <Text style={[styles.title, { color: colors.text }]} numberOfLines={3}>{productData.title}</Text>
                             <View style={styles.ratingContainer}>
                                 <View style={styles.starsContainer}>
                                     <Ionicons name="star" size={16} color={colors.warning} />
@@ -152,7 +155,7 @@ function MainScreen() {
                             <Text style={[styles.category, { color: colors.secondary }]}>{productData.category}</Text>
                             <View style={styles.availabilityContainer}>
                                 <Ionicons name="checkmark-circle" size={16} color={colors.success} />
-                                <Text style={[styles.availability, { color: colors.success }]}>In Stock</Text>
+                                <Text style={[styles.availability, { color: colors.success }]}>มีสินค้า</Text>
                             </View>
                         </View>
                     </View>
@@ -170,9 +173,9 @@ function MainScreen() {
                                     style={styles.smallImage}
                                 />
                             </View>
-                            <View>
-                                <Text style={[styles.subtitle, { color: colors.text }]}>{productData.title}</Text>
-                                <Text style={[styles.productCode, { color: colors.placeholder }]}>Product Code: {productData.id.toUpperCase()}</Text>
+                            <View style={{ flex: 1 }}> {/* เพิ่ม wrapper เพื่อให้ข้อความไม่เลยกล่อง */}
+                                <Text style={[styles.subtitle, { color: colors.text }]} numberOfLines={2}>{productData.title}</Text>
+                                <Text style={[styles.productCode, { color: colors.placeholder }]}>รหัสสินค้า: {productData.id.toUpperCase()}</Text>
                             </View>
                         </View>
                         <Text style={[styles.qty, { color: colors.placeholder }]}>×1</Text>
@@ -181,26 +184,26 @@ function MainScreen() {
                     <View style={styles.divider}></View>
 
                     <View style={styles.rowBetween}>
-                        <Text style={[styles.label, { color: colors.text }]}>Subtotal</Text>
+                        <Text style={[styles.label, { color: colors.text }]}>ยอดรวมย่อย</Text>
                         <Text style={[styles.priceRegular, { color: colors.text }]}>฿{productData.price.toLocaleString()}.00</Text>
                     </View>
                     
                     <View style={styles.rowBetween}>
-                        <Text style={[styles.discountLabel, { color: colors.success }]}>Discount (7%)</Text>
+                        <Text style={[styles.discountLabel, { color: colors.success }]}>ส่วนลด (7%)</Text>
                         <Text style={[styles.discountValue, { color: colors.success }]}>-฿{Math.round(productData.price * 0.07).toLocaleString()}.00</Text>
                     </View>
 
                     <View style={[styles.rowBetween, styles.totalRow]}>
-                        <Text style={[styles.totalLabel, { color: colors.text }]}>Total</Text>
+                        <Text style={[styles.totalLabel, { color: colors.text }]}>ยอดรวมทั้งสิ้น</Text>
                         <Text style={[styles.price, { color: colors.primary }]}>฿{Math.round(productData.price * 0.93).toLocaleString()}.00</Text>
                     </View>
 
                     <View style={styles.creditsInfo}>
                         <View style={styles.creditsRow}>
-                            <Text style={[styles.creditsLabel, { color: colors.placeholder }]}>Credits Available:</Text>
+                            <Text style={[styles.creditsLabel, { color: colors.placeholder }]}>เครดิตที่มี:</Text>
                             <Text style={[styles.creditsValue, { color: colors.secondary }]}>500</Text>
                         </View>
-                        <Text style={[styles.vatInfo, { color: colors.placeholder }]}>VAT Included: 7%</Text>
+                        <Text style={[styles.vatInfo, { color: colors.placeholder }]}>รวมภาษีมูลค่าเพิ่ม: 7%</Text>
                     </View>
                 </View>
 
@@ -209,13 +212,13 @@ function MainScreen() {
                     <View style={styles.sectionHeader}>
                         <View style={styles.sectionTitleContainer}>
                             <Ionicons name="ticket-outline" size={20} color={colors.text} />
-                            <Text style={[styles.sectionTitle, { color: colors.text }]}>Coupon Code</Text>
+                            <Text style={[styles.sectionTitle, { color: colors.text }]}>รหัสคูปอง</Text>
                         </View>
                     </View>
                     <View style={[styles.couponInput, { borderColor: colors.border }]}>
-                        <Text style={[styles.couponPlaceholder, { color: colors.placeholder }]}>Enter coupon code</Text>
+                        <Text style={[styles.couponPlaceholder, { color: colors.placeholder }]}>ใส่รหัสคูปอง</Text>
                         <TouchableOpacity style={[styles.applyButton, { backgroundColor: colors.primary }]}>
-                            <Text style={styles.applyButtonText}>Apply</Text>
+                            <Text style={styles.applyButtonText}>ใช้งาน</Text>
                         </TouchableOpacity>
                     </View>
                 </View>
@@ -225,7 +228,7 @@ function MainScreen() {
                     <View style={styles.sectionHeader}>
                         <View style={styles.sectionTitleContainer}>
                             <Ionicons name="document-text-outline" size={20} color={colors.text} />
-                            <Text style={[styles.sectionTitle, { color: colors.text }]}>About {productData.title}</Text>
+                            <Text style={[styles.sectionTitle, { color: colors.text }]}>เกี่ยวกับ {productData.title}</Text>
                         </View>
                     </View>
                     <Text style={[styles.aboutText, { color: colors.placeholder }]}>
@@ -254,10 +257,10 @@ function MainScreen() {
                 
                 <View style={styles.actionButtons}>
                     <TouchableOpacity style={[styles.addBtn, { backgroundColor: colors.warning }]}>
-                        <Text style={styles.btnText}>Add to Cart</Text>
+                        <Text style={styles.btnText}>เพิ่มลงตะกร้า</Text>
                     </TouchableOpacity>
                     <TouchableOpacity style={[styles.buyBtn, { backgroundColor: colors.primary }]}>
-                        <Text style={styles.btnText}>Buy Now</Text>
+                        <Text style={styles.btnText}>ซื้อเลย</Text>
                     </TouchableOpacity>
                 </View>
             </View>
@@ -275,14 +278,41 @@ export default function AppsScreen() {
 
 const styles = StyleSheet.create({
     container: { flex: 1 },
-    scroll: { paddingBottom: 100 },
+    scroll: { 
+        paddingBottom: 100,
+        paddingTop: 80, // เพิ่ม padding top เพื่อไม่ให้เนื้อหาทับ fixed header
+    },
+
+    // 🔹 Fixed Header
+    fixedHeader: {
+        position: 'absolute',
+        top: 0,
+        left: 0,
+        right: 0,
+        zIndex: 1000,
+        paddingHorizontal: 16,
+        paddingVertical: 12,
+        paddingTop: 50, // เพิ่ม space สำหรับ status bar
+        flexDirection: "row",
+        alignItems: "center",
+        justifyContent: "space-between",
+        shadowColor: "#000",
+        shadowOffset: { width: 0, height: 2 },
+        shadowOpacity: 0.1,
+        shadowRadius: 8,
+        elevation: 8,
+    },
+    headerTitleContainer: {
+        flex: 1,
+        alignItems: 'center',
+    },
 
     // 🔹 BG Header
     headerBG: {
         paddingBottom: 20,
+        paddingTop: 0, // ลด padding top เพราะ header แยกออกไปแล้ว
     },
     header: {
-        marginTop: 10,
         paddingHorizontal: 16,
         paddingVertical: 12,
         flexDirection: "row",
@@ -323,7 +353,7 @@ const styles = StyleSheet.create({
 
     // 🔹 Row: รูปซ้าย + ข้อความขวา
     headerContent: {
-        paddingTop: 16,
+        paddingTop: 20, // เพิ่ม padding แต่ลดลงจากเดิม
         flexDirection: 'row',
         alignItems: 'center',
         paddingHorizontal: 16,
@@ -342,8 +372,16 @@ const styles = StyleSheet.create({
         height: 100,
         borderRadius: 16,
     },
-    headerInfo: { flex: 1 },
-    title: { fontSize: 22, fontWeight: 'bold', marginBottom: 8 },
+    headerInfo: { 
+        flex: 1,
+        paddingRight: 8, // เพิ่ม padding เพื่อไม่ให้ข้อความชิดขอบ
+    },
+    title: { 
+        fontSize: 18, // ลดขนาดฟอนต์
+        fontWeight: 'bold', 
+        marginBottom: 8,
+        lineHeight: 22, // เพิ่ม line height
+    },
     ratingContainer: {
         flexDirection: 'row',
         alignItems: 'center',
@@ -389,7 +427,11 @@ const styles = StyleSheet.create({
         shadowRadius: 8,
         elevation: 4,
     },
-    row: { flexDirection: 'row', alignItems: 'center', marginBottom: 12 },
+    row: { 
+        flexDirection: 'row', 
+        alignItems: 'flex-start', // เปลี่ยนจาก center เป็น flex-start
+        marginBottom: 12 
+    },
     smallImageContainer: {
         marginRight: 12,
         borderRadius: 8,
@@ -397,7 +439,12 @@ const styles = StyleSheet.create({
     },
     smallImage: { width: 60, height: 50, borderRadius: 8 },
     productCode: { fontSize: 12, marginTop: 2 },
-    subtitle: { fontSize: 16, fontWeight: '600' },
+    subtitle: { 
+        fontSize: 14, // ลดขนาดฟอนต์
+        fontWeight: '600',
+        lineHeight: 18, // เพิ่ม line height
+        flexShrink: 1, // ให้ข้อความสามารถหดได้
+    },
     subtitle2: { fontSize: 13, fontWeight: '600' },
     price: { fontSize: 24, fontWeight: 'bold', marginTop: 8 },
     priceRegular: { fontSize: 16, fontWeight: '500' },

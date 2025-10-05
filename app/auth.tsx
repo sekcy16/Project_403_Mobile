@@ -3,7 +3,7 @@ import { Typography } from '@/constants/Typography';
 import { useColorScheme } from '@/hooks/useColorScheme';
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
-import React, { useState } from 'react';
+import { useState } from 'react';
 import {
   Image,
   KeyboardAvoidingView,
@@ -60,10 +60,10 @@ export default function AuthScreen() {
               />
             </View>
             <Text style={[styles.welcomeTitle, { color: colors.text }]}>
-              Welcome Back
+              ยินดีต้อนรับ
             </Text>
             <Text style={[styles.welcomeSubtitle, { color: colors.placeholder }]}>
-              Sign in to start gaming
+              เข้าสู่ระบบเพื่อเริ่มใช้งาน
             </Text>
           </View>
 
@@ -75,7 +75,7 @@ export default function AuthScreen() {
               <Ionicons name="mail-outline" size={20} color={colors.placeholder} style={styles.inputIcon} />
               <TextInput
                 style={[styles.input, { color: colors.text }]}
-                placeholder="Email or Username"
+                placeholder="อีเมลหรือชื่อผู้ใช้"
                 placeholderTextColor={colors.placeholder}
                 value={email}
                 onChangeText={setEmail}
@@ -89,7 +89,7 @@ export default function AuthScreen() {
               <Ionicons name="lock-closed-outline" size={20} color={colors.placeholder} style={styles.inputIcon} />
               <TextInput
                 style={[styles.input, { color: colors.text }]}
-                placeholder="Password"
+                placeholder="รหัสผ่าน"
                 placeholderTextColor={colors.placeholder}
                 value={password}
                 onChangeText={setPassword}
@@ -110,7 +110,7 @@ export default function AuthScreen() {
                 <Ionicons name="lock-closed-outline" size={20} color={colors.placeholder} style={styles.inputIcon} />
                 <TextInput
                   style={[styles.input, { color: colors.text }]}
-                  placeholder="Confirm Password"
+                  placeholder="ยืนยันรหัสผ่าน"
                   placeholderTextColor={colors.placeholder}
                   value={confirmPassword}
                   onChangeText={setConfirmPassword}
@@ -123,7 +123,7 @@ export default function AuthScreen() {
             {isLogin && (
               <TouchableOpacity style={styles.forgotPassword}>
                 <Text style={[styles.forgotPasswordText, { color: colors.primary }]}>
-                  Forgot Password?
+                  ลืมรหัสผ่าน?
                 </Text>
               </TouchableOpacity>
             )}
@@ -134,7 +134,7 @@ export default function AuthScreen() {
               onPress={handleAuth}
             >
               <Text style={styles.authButtonText}>
-                {isLogin ? 'Sign In' : 'Create Account'}
+                {isLogin ? 'เข้าสู่ระบบ' : 'สร้างบัญชี'}
               </Text>
             </TouchableOpacity>
 
@@ -142,7 +142,7 @@ export default function AuthScreen() {
             <View style={styles.socialContainer}>
               <View style={[styles.divider, { backgroundColor: colors.border }]} />
               <Text style={[styles.dividerText, { color: colors.placeholder }]}>
-                Or continue with
+                หรือดำเนินการต่อด้วย
               </Text>
               <View style={[styles.divider, { backgroundColor: colors.border }]} />
             </View>
@@ -162,11 +162,11 @@ export default function AuthScreen() {
             {/* Toggle Auth Mode */}
             <View style={styles.toggleContainer}>
               <Text style={[styles.toggleText, { color: colors.placeholder }]}>
-                {isLogin ? "Don't have an account? " : "Already have an account? "}
+                {isLogin ? "ยังไม่มีบัญชี? " : "มีบัญชีแล้ว? "}
               </Text>
               <TouchableOpacity onPress={toggleAuthMode}>
                 <Text style={[styles.toggleLink, { color: colors.primary }]}>
-                  {isLogin ? 'Sign up' : 'Sign in'}
+                  {isLogin ? 'สมัครสมาชิก' : 'เข้าสู่ระบบ'}
                 </Text>
               </TouchableOpacity>
             </View>

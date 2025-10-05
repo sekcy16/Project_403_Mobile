@@ -27,8 +27,8 @@ interface SpecialDealsComponentProps {
 }
 
 const SpecialDealsComponent: React.FC<SpecialDealsComponentProps> = ({ 
-  title = "Bestsellers", 
-  subtitle = "The hottest items on our marketplace – discover what captured our users' hearts!",
+  title = "สินค้าขายดี", 
+  subtitle = "สินค้าฮิตที่ร้อนแรงที่สุดในตลาดของเรา – ค้นพบสิ่งที่ครองใจผู้ใช้ของเรา!",
   onViewMore,
   maxItems = 10,
   showNavigationButtons = true,
@@ -46,8 +46,8 @@ const SpecialDealsComponent: React.FC<SpecialDealsComponentProps> = ({
       item.sku,
       `Platform: ${item.platform}\nDiscount: ${item.discount}\nPrice: ${item.discountedPrice}`,
       [
-        { text: 'Cancel', style: 'cancel' },
-        { text: 'View Details', onPress: () => console.log('Navigate to details:', item.id) }
+        { text: 'ยกเลิก', style: 'cancel' },
+        { text: 'ดูรายละเอียด', onPress: () => console.log('Navigate to details:', item.id) }
       ]
     );
   };
@@ -96,7 +96,7 @@ const SpecialDealsComponent: React.FC<SpecialDealsComponentProps> = ({
         
         {onViewMore && (
           <TouchableOpacity style={styles.viewMoreButton} onPress={onViewMore}>
-            <Text style={styles.viewMoreText}>View More</Text>
+            <Text style={styles.viewMoreText}>ดูเพิ่มเติม</Text>
             <Ionicons name="arrow-forward" size={16} color="#FF6B35" />
           </TouchableOpacity>
         )}

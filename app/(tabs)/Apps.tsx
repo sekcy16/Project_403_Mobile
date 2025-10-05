@@ -1,6 +1,6 @@
 import { Feather, Ionicons, MaterialCommunityIcons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
-import React, { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   Alert,
   Animated,
@@ -42,78 +42,78 @@ interface Category {
 const PRODUCTS: Product[] = [
   { 
     id: "1", 
-    title: "Microsoft Windows 11 Pro - PC", 
+    title: "Microsoft Windows 11 Pro - คอมพิวเตอร์", 
     img: "https://cdn.builder.io/api/v1/image/assets%2F6bd562c790ff467292987e3133ef2616%2Fc517a615d62f4fb696d03dbbcbeed2d6",
     price: 6900,
-    category: "Software License"
+    category: "ใบอนุญาตซอฟต์แวร์"
   },
   { 
     id: "2", 
-    title: "Microsoft Windows 11 Home - PC", 
+    title: "Microsoft Windows 11 Home - คอมพิวเตอร์", 
     img: "https://cdn.builder.io/api/v1/file/assets%2F6bd562c790ff467292987e3133ef2616%2F3707950225434f58bfa4a7f7355b8cc0",
     price: 4500,
-    category: "Software License"
+    category: "ใบอนุญาตซอฟต์แวร์"
   },
   { 
     id: "3", 
-    title: "Kaspersky Small Office Security - PC 5 Devices 12 Months", 
+    title: "Kaspersky Small Office Security - 5 อุปกรณ์ 12 เดือน", 
     img: "https://images.g2a.com/uiadminimages/170x227/1x1x0/kaspersky-small-office-security-pc-5-devices-12-months/5912777fae653ad8ab3924f4",
     price: 2800,
-    category: "Antivirus"
+    category: "แอนตี้ไวรัส"
   },
   { 
     id: "4", 
-    title: "Adobe Creative Cloud - PC 1 Month", 
+    title: "Adobe Creative Cloud - คอมพิวเตอร์ 1 เดือน", 
     img: "https://images.g2a.com/uiadminimages/170x226/1x1x0/adobe-creative-cloud-pc-1-month/7d4def41aecc4cc9a45fb8f2",
     price: 1200,
-    category: "Creative Software"
+    category: "ซอฟต์แวร์สร้างสรรค์"
   },
   { 
     id: "5", 
-    title: "McAfee Total Protection - Multidevice 1 Device 3 Years", 
+    title: "McAfee Total Protection - หลายอุปกรณ์ 1 อุปกรณ์ 3 ปี", 
     img: "https://images.g2a.com/uiadminimages/170x227/1x1x0/mcafee-total-protection-multidevice-1-device-3-years/5b91ab9bae653a3b192fb6dc",
     price: 3500,
-    category: "Antivirus"
+    category: "แอนตี้ไวรัส"
   },
   { 
     id: "6", 
-    title: "McAfee AntiVirus - PC 3 Years", 
+    title: "McAfee AntiVirus - คอมพิวเตอร์ 3 ปี", 
     img: "https://cdn.builder.io/api/v1/image/assets/6bd562c790ff467292987e3133ef2616/4ff9326bdcf64fd5bf701e6f761debfb",
     price: 2200,
-    category: "Antivirus"
+    category: "แอนตี้ไวรัส"
   },
   { 
     id: "7", 
-    title: "Microsoft Office 2024 | LTSC Professional Plus (PC)", 
+    title: "Microsoft Office 2024 | LTSC Professional Plus", 
     img: "https://images.g2a.com/uiadminimages/170x226/1x1x0/microsoft-office-2024-ltsc-professional-plus-pc/4ec6f1a5d25c42ab893c784f",
     price: 8900,
-    category: "Office Software"
+    category: "ซอฟต์แวร์สำนักงาน"
   },
   { 
     id: "8", 
-    title: "Voicemod PRO Subscription Lifetime", 
+    title: "Voicemod PRO ตลอดชีพ", 
     img: "https://cdn.builder.io/api/v1/image/assets/6bd562c790ff467292987e3133ef2616/d595e9d205564c839c5405528f490d40",
     price: 1500,
-    category: "Audio Software"
+    category: "ซอฟต์แวร์เสียง"
   },
   { 
     id: "9", 
-    title: "Adobe Creative Cloud (PC) 1 Year - Adobe Account", 
+    title: "Adobe Creative Cloud - คอมพิวเตอร์ 1 ปี", 
     img: "https://images.g2a.com/uiadminimages/170x226/1x1x0/adobe-creative-cloud-pc-1-year/82e1c7b4839848bea61a881d",
     price: 12000,
-    category: "Creative Software"
+    category: "ซอฟต์แวร์สร้างสรรค์"
   },
 ];
 
 const CATEGORIES: Category[] = [
-  { id: "c1", label: "Software PC", count: 9, icon: "monitor", color: "#865DFF" },
-  { id: "c2", label: "Software Mobile", count: 13, icon: "cellphone", color: "#2CD3E1" },
-  { id: "c3", label: "Microsoft products", count: 66, icon: "desktop-mac", color: "#FFB84C" },
-  { id: "c4", label: "Bestsellers", count: 68, icon: "fire", color: "#F266AB" },
-  { id: "c5", label: "VPNs", count: 72, icon: "shield-lock-outline", color: "#00B2FF" },
-  { id: "c6", label: "iOS utilities", count: 29, icon: "cog-outline", color: "#5AC8FA" },
-  { id: "c7", label: "Graphic Design", count: 26, icon: "palette-outline", color: "#F472B6" },
-  { id: "c8", label: "Antivirus and security", count: 30, icon: "security", color: "#10B981" },
+  { id: "c1", label: "ซอฟต์แวร์คอมพิวเตอร์", count: 9, icon: "monitor", color: "#865DFF" },
+  { id: "c2", label: "ซอฟต์แวร์มือถือ", count: 13, icon: "cellphone", color: "#2CD3E1" },
+  { id: "c3", label: "ผลิตภัณฑ์ Microsoft", count: 66, icon: "microsoft", color: "#FFB84C" },
+  { id: "c4", label: "สินค้าขายดี", count: 68, icon: "fire", color: "#F266AB" },
+  { id: "c5", label: "วีพีเอ็น", count: 72, icon: "shield-lock-outline", color: "#00B2FF" },
+  { id: "c6", label: "โปรแกรม iOS", count: 29, icon: "cog-outline", color: "#5AC8FA" },
+  { id: "c7", label: "กราฟิกดีไซน์", count: 26, icon: "palette-outline", color: "#F472B6" },
+  { id: "c8", label: "แอนตี้ไวรัสและความปลอดภัย", count: 30, icon: "security", color: "#10B981" },
 ];
 
 export default function AppsScreen() {
@@ -175,7 +175,7 @@ export default function AppsScreen() {
   const onCategoryPress = (category: Category): void => {
     setMenuOpen(false);
     // Here you can add navigation to category-specific screens
-    Alert.alert("Category", `Selected: ${category.label}`);
+    Alert.alert("หมวดหมู่", `เลือก: ${category.label}`);
   };
 
   const renderItem = ({ item }: { item: Product }) => (
@@ -208,11 +208,7 @@ export default function AppsScreen() {
       {/* Header */}
       <SafeAreaView>
         <View style={styles.header}>
-          <TouchableOpacity onPress={onBack} style={styles.iconBtn}>
-            <Ionicons name="chevron-back" size={26} color="#2C3E50" />
-          </TouchableOpacity>
-
-          <Text style={styles.headerTitle}>Software</Text>
+          <Text style={styles.headerTitle}>ซอฟต์แวร์</Text>
 
           <TouchableOpacity onPress={() => {}} style={styles.iconBtn}>
             <Ionicons name="search" size={22} color="#2C3E50" />
@@ -225,7 +221,7 @@ export default function AppsScreen() {
             <Ionicons name="menu" size={20} color="#5D6D7E" />
           </TouchableOpacity>
 
-          <Text style={styles.sectionText}>Software PC</Text>
+          <Text style={styles.sectionText}>ซอฟต์แวร์คอมพิวเตอร์</Text>
         </View>
       </SafeAreaView>
 
@@ -242,45 +238,47 @@ export default function AppsScreen() {
 
       {/* Overlay + Drawer */}
       {menuOpen && (
-        <Pressable style={StyleSheet.absoluteFill} onPress={() => setMenuOpen(false)}>
-          <Animated.View style={[styles.overlay, { opacity: fade }]} />
-        </Pressable>
+        <>
+          <Pressable style={StyleSheet.absoluteFill} onPress={() => setMenuOpen(false)}>
+            <Animated.View style={[styles.overlay, { opacity: fade }]} />
+          </Pressable>
+          
+          <Animated.View
+            style={[styles.drawer, { transform: [{ translateX: slideX }] }]}
+            pointerEvents="auto"
+          >
+            <View style={styles.drawerHeader}>
+              <Text style={styles.drawerTitle}>หมวดหมู่ซอฟต์แวร์</Text>
+              <TouchableOpacity onPress={() => setMenuOpen(false)} style={styles.closeBtn}>
+                <Feather name="x" size={22} color="#2C3E50" />
+              </TouchableOpacity>
+            </View>
+
+            <FlatList
+              data={CATEGORIES}
+              keyExtractor={(item) => item.id}
+              renderItem={({ item }) => (
+                <TouchableOpacity 
+                  style={styles.catItem} 
+                  activeOpacity={0.8}
+                  onPress={() => onCategoryPress(item)}
+                >
+                  <View style={[styles.catIconWrap, { backgroundColor: item.color + "22" }]}>
+                    <MaterialCommunityIcons name={item.icon as any} size={22} color={item.color} />
+                  </View>
+                  <View style={styles.catTextContainer}>
+                    <Text style={styles.catLabel}>{item.label}</Text>
+                  </View>
+                  <Text style={styles.catCount}>{item.count}</Text>
+                </TouchableOpacity>
+              )}
+              ItemSeparatorComponent={() => <View style={styles.separator} />}
+              contentContainerStyle={styles.categoryContainer}
+              showsVerticalScrollIndicator={false}
+            />
+          </Animated.View>
+        </>
       )}
-
-      <Animated.View
-        style={[styles.drawer, { transform: [{ translateX: slideX }] }]}
-        pointerEvents={menuOpen ? "auto" : "none"}
-      >
-        <View style={styles.drawerHeader}>
-          <Text style={styles.drawerTitle}>Software</Text>
-          <TouchableOpacity onPress={() => setMenuOpen(false)} style={styles.closeBtn}>
-            <Feather name="x" size={22} color="#2C3E50" />
-          </TouchableOpacity>
-        </View>
-
-        <FlatList
-          data={CATEGORIES}
-          keyExtractor={(item) => item.id}
-          renderItem={({ item }) => (
-            <TouchableOpacity 
-              style={styles.catItem} 
-              activeOpacity={0.8}
-              onPress={() => onCategoryPress(item)}
-            >
-              <View style={[styles.catIconWrap, { backgroundColor: item.color + "22" }]}>
-                <MaterialCommunityIcons name={item.icon as any} size={22} color={item.color} />
-              </View>
-              <View style={styles.catTextContainer}>
-                <Text style={styles.catLabel}>{item.label}</Text>
-              </View>
-              <Text style={styles.catCount}>{item.count}</Text>
-            </TouchableOpacity>
-          )}
-          ItemSeparatorComponent={() => <View style={styles.separator} />}
-          contentContainerStyle={styles.categoryContainer}
-          showsVerticalScrollIndicator={false}
-        />
-      </Animated.View>
     </View>
   );
 }
@@ -291,24 +289,19 @@ const styles = StyleSheet.create({
     backgroundColor: "#FFFFFF"
   },
   header: {
-    marginTop: 10,
+    marginTop: 30,
     paddingHorizontal: 16,
-    paddingVertical: 12,
+    paddingVertical: 30,
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
-    backgroundColor: "#FFFFFF",
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.05,
-    shadowRadius: 4,
-    elevation: 3,
   },
   headerTitle: { 
     color: "#2C3E50", 
-    fontSize: 18, 
+    fontSize: 24, 
     fontWeight: "700",
     letterSpacing: 0.5,
+    flex: 1,
   },
   iconBtn: {
     width: 42, 
@@ -341,10 +334,10 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     paddingHorizontal: 16,
-    paddingVertical: 12,
+    paddingVertical: 16,
     backgroundColor: "#F8F9FA",
     marginHorizontal: 16,
-    marginTop: 8,
+
     borderRadius: 12,
   },
   sectionText: { 
@@ -422,7 +415,7 @@ const styles = StyleSheet.create({
   },
   overlay: { 
     ...StyleSheet.absoluteFillObject, 
-    backgroundColor: "#000" 
+    backgroundColor: "rgba(0, 0, 0, 0.5)" 
   },
   drawer: {
     position: "absolute",
@@ -440,7 +433,7 @@ const styles = StyleSheet.create({
     shadowOffset: { width: 4, height: 0 },
   },
   drawerHeader: { 
-    paddingTop: 20, 
+    paddingTop: 55, 
     paddingHorizontal: 20, 
     paddingBottom: 16, 
     flexDirection: "row", 
@@ -497,11 +490,6 @@ const styles = StyleSheet.create({
     alignItems: "center", 
     justifyContent: "center", 
     marginRight: 14,
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.1,
-    shadowRadius: 2,
-    elevation: 2,
   },
   catTextContainer: { 
     flex: 1 

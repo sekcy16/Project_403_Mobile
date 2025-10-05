@@ -1,6 +1,6 @@
 import { Colors } from '@/constants/Colors';
 import { useColorScheme } from '@/hooks/useColorScheme';
-import React from 'react';
+import { Ionicons } from '@expo/vector-icons';
 import {
   Image,
   SafeAreaView,
@@ -28,17 +28,41 @@ export default function CartScreen() {
               <View style={styles.productInfo}>
                 <View style={styles.productIcon}>
                   <Image 
-                    source={{ uri: 'https://seagm-media.seagmcdn.com/icon_400/220.jpg?x-oss-process=image/resize,w_120' }}
+                    source={{ uri: 'https://cdn.builder.io/api/v1/image/assets%2F6bd562c790ff467292987e3133ef2616%2Fc517a615d62f4fb696d03dbbcbeed2d6' }}
                     style={styles.productIconImage}
                     resizeMode="cover"
                   />
                 </View>
                 <View style={styles.productDetails}>
-                  <Text style={[styles.productName, { color: colors.text }]}>Google Play Gift Card 100 USD US</Text>
-                  <Text style={[styles.productQuantity, { color: colors.placeholder }]}>×1</Text>
+                  <Text style={[styles.productName, { color: colors.text }]}>Microsoft Windows 11 Pro - คอมพิวเตอร์</Text>
+                  <View style={styles.quantityContainer}>
+                    <TouchableOpacity 
+                      style={[styles.quantityButton, { borderColor: colors.border }]}
+                      activeOpacity={0.7}
+                    >
+                      <Ionicons name="remove" size={16} color={colors.text} />
+                    </TouchableOpacity>
+                    <View style={[styles.quantityDisplay, { backgroundColor: colors.background }]}>
+                      <Text style={[styles.quantityText, { color: colors.text }]}>1</Text>
+                    </View>
+                    <TouchableOpacity 
+                      style={[styles.quantityButton, { borderColor: colors.border }]}
+                      activeOpacity={0.7}
+                    >
+                      <Ionicons name="add" size={16} color={colors.text} />
+                    </TouchableOpacity>
+                  </View>
                 </View>
               </View>
-              <Text style={[styles.productPrice, { color: colors.primary }]}>฿3,398.13</Text>
+              <View style={styles.priceAndActions}>
+                <Text style={[styles.productPrice, { color: colors.primary }]}>฿6,417.00</Text>
+                <TouchableOpacity 
+                  style={[styles.deleteButton, { backgroundColor: colors.error + '20' }]}
+                  activeOpacity={0.7}
+                >
+                  <Ionicons name="trash-outline" size={18} color={colors.error} />
+                </TouchableOpacity>
+              </View>
             </View>
           </View>
         </View>
@@ -48,16 +72,16 @@ export default function CartScreen() {
           <Text style={[styles.boxTitle, { color: colors.text }]}>รายละเอียดก่อนชำระเงิน</Text>
           <View style={styles.detailRow}>
             <Text style={[styles.detailLabel, { color: colors.text }]}>รวมก่อนลดราคา</Text>
-            <Text style={[styles.detailValue, { color: colors.text }]}>฿3,398.13</Text>
+            <Text style={[styles.detailValue, { color: colors.text }]}>฿6,900.00</Text>
           </View>
           <View style={styles.detailRow}>
-            <Text style={[styles.detailLabel, { color: colors.text }]}>ส่วนลด</Text>
-            <Text style={[styles.detailValue, { color: colors.success }]}>฿0.00</Text>
+            <Text style={[styles.detailLabel, { color: colors.text }]}>ส่วนลด (7%)</Text>
+            <Text style={[styles.detailValue, { color: colors.success }]}>-฿483.00</Text>
           </View>
           <View style={[styles.divider, { backgroundColor: colors.border }]}></View>
           <View style={styles.detailRow}>
             <Text style={[styles.totalLabel, { color: colors.text }]}>ยอดรวมทั้งสิ้น</Text>
-            <Text style={[styles.totalValue, { color: colors.primary }]}>฿3,398.13</Text>
+            <Text style={[styles.totalValue, { color: colors.primary }]}>฿6,417.00</Text>
           </View>
         </View>
 
@@ -66,7 +90,7 @@ export default function CartScreen() {
           <View style={styles.paymentRow}>
             <View style={styles.totalAmount}>
               <Text style={[styles.totalAmountLabel, { color: colors.placeholder }]}>G2A Credits Available: 0</Text>
-              <Text style={[styles.totalAmountValue, { color: colors.primary }]}>฿3,398.13</Text>
+              <Text style={[styles.totalAmountValue, { color: colors.primary }]}>฿6,417.00</Text>
             </View>
             <TouchableOpacity 
               style={[styles.payButton, { backgroundColor: colors.primary, shadowColor: colors.primary }]}
@@ -88,7 +112,7 @@ const styles = StyleSheet.create({
   content: {
     flex: 1,
     paddingHorizontal: 20,
-    paddingTop: 20,
+    paddingTop: 40,
     paddingBottom: 120, // เพิ่ม padding ด้านล่างเพื่อไม่ให้ Nav Bar ทับ
   },
   title: {
@@ -189,7 +213,7 @@ const styles = StyleSheet.create({
   productItem: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    alignItems: 'center',
+    alignItems: 'flex-start',
     paddingVertical: 12,
   },
   productInfo: {
@@ -221,6 +245,44 @@ const styles = StyleSheet.create({
   },
   productDetails: {
     flex: 1,
+  },
+  quantityContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginTop: 8,
+  },
+  quantityButton: {
+    width: 32,
+    height: 32,
+    borderRadius: 8,
+    borderWidth: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: '#FFFFFF',
+  },
+  quantityDisplay: {
+    paddingHorizontal: 16,
+    paddingVertical: 8,
+    marginHorizontal: 12,
+    borderRadius: 8,
+    minWidth: 50,
+    alignItems: 'center',
+  },
+  quantityText: {
+    fontSize: 16,
+    fontWeight: '600',
+  },
+  priceAndActions: {
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  deleteButton: {
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginTop: 8,
   },
   productName: {
     fontSize: 16,

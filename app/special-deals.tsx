@@ -4,16 +4,15 @@ import { Typography } from '@/constants/Typography';
 import { useColorScheme } from '@/hooks/useColorScheme';
 import { Ionicons } from '@expo/vector-icons';
 import { router, Stack } from 'expo-router';
-import React, { useState } from 'react';
 import {
-    Dimensions,
-    FlatList,
-    Image,
-    SafeAreaView,
-    StyleSheet,
-    Text,
-    TouchableOpacity,
-    View
+  Dimensions,
+  FlatList,
+  Image,
+  SafeAreaView,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View
 } from 'react-native';
 
 const { width } = Dimensions.get('window');
@@ -21,27 +20,15 @@ const { width } = Dimensions.get('window');
 const SpecialDealsScreen = () => {
   const colorScheme = useColorScheme();
   const colors = Colors[colorScheme ?? 'light'];
-  const [selectedTab, setSelectedTab] = useState<'CARD' | 'DIRECT TOP UP'>('CARD');
 
-  // Filter data based on selected tab
+  // Filter data to show only gift cards
   const filteredData = specialDealsData.filter(item => {
-    if (selectedTab === 'CARD') {
-      return item.category.toLowerCase().includes('gift card') || 
-             item.category.toLowerCase().includes('card') ||
-             item.platform.toLowerCase().includes('card') ||
-             item.sku.toLowerCase().includes('card') ||
-             item.platform.toLowerCase().includes('xbox') ||
-             item.platform.toLowerCase().includes('steam');
-    } else {
-      return item.category.toLowerCase().includes('mobile') || 
-             item.title.toLowerCase().includes('mobile') ||
-             item.sku.toLowerCase().includes('mobile') ||
-             item.sku.toLowerCase().includes('diamond') ||
-             item.sku.toLowerCase().includes('legends') ||
-             item.sku.toLowerCase().includes('razer') ||
-             item.sku.toLowerCase().includes('grab') ||
-             item.category.toLowerCase().includes('transportation');
-    }
+    return item.category.toLowerCase().includes('gift card') || 
+           item.category.toLowerCase().includes('card') ||
+           item.platform.toLowerCase().includes('card') ||
+           item.sku.toLowerCase().includes('card') ||
+           item.platform.toLowerCase().includes('xbox') ||
+           item.platform.toLowerCase().includes('steam');
   });
 
   const renderDealItem = ({ item }: { item: SpecialDealItem }) => (
@@ -76,7 +63,7 @@ const SpecialDealsScreen = () => {
               <Text style={styles.freeBadgeText}>FREE</Text>
             </View>
             <Text style={[styles.freeSubtext, { color: colors.placeholder }]}>
-              This is from information for the giveaway
+              นี่คือข้อมูลสำหรับของแจก
             </Text>
           </>
         ) : (
@@ -112,63 +99,14 @@ const SpecialDealsScreen = () => {
               <Ionicons name="chevron-back" size={26} color="#FF6B35" />
             </TouchableOpacity>
             <View style={styles.headerTitleContainer}>
-              <Text style={styles.headerTitle}>Special Deals</Text>
-              <Text style={styles.headerSubtitle}>Limited time offers</Text>
+              <Text style={styles.headerTitle}>ข้อเสนอพิเศษ</Text>
+              <Text style={styles.headerSubtitle}>ข้อเสนอพิเศษและดีลเด็ด</Text>
             </View>
             <TouchableOpacity style={styles.searchBtn}>
               <Ionicons name="search" size={22} color="#FF6B35" />
             </TouchableOpacity>
           </View>
         </View>
-
-      {/* Tab Navigation */}
-      <View style={[styles.tabContainer, { backgroundColor: colors.background }]}>
-        <View style={styles.tabWrapper}>
-          <TouchableOpacity
-            style={[
-              styles.tab,
-              selectedTab === 'CARD' && styles.activeTab
-            ]}
-            onPress={() => setSelectedTab('CARD')}
-          >
-            <Ionicons 
-              name="card" 
-              size={16} 
-              color={selectedTab === 'CARD' ? '#FF6B35' : colors.placeholder} 
-              style={styles.tabIcon}
-            />
-            <Text style={[
-              styles.tabText,
-              selectedTab === 'CARD' ? styles.activeTabText : { color: colors.placeholder }
-            ]}>
-              GIFT CARDS
-            </Text>
-            {selectedTab === 'CARD' && <View style={styles.tabIndicator} />}
-          </TouchableOpacity>
-          
-          <TouchableOpacity
-            style={[
-              styles.tab,
-              selectedTab === 'DIRECT TOP UP' && styles.activeTab
-            ]}
-            onPress={() => setSelectedTab('DIRECT TOP UP')}
-          >
-            <Ionicons 
-              name="phone-portrait" 
-              size={16} 
-              color={selectedTab === 'DIRECT TOP UP' ? '#FF6B35' : colors.placeholder} 
-              style={styles.tabIcon}
-            />
-            <Text style={[
-              styles.tabText,
-              selectedTab === 'DIRECT TOP UP' ? styles.activeTabText : { color: colors.placeholder }
-            ]}>
-              MOBILE TOP UP
-            </Text>
-            {selectedTab === 'DIRECT TOP UP' && <View style={styles.tabIndicator} />}
-          </TouchableOpacity>
-        </View>
-      </View>
 
       {/* Deals List */}
       <FlatList
@@ -192,7 +130,8 @@ const styles = StyleSheet.create({
     paddingBottom: 20,
   },
   header: {
-    marginTop: 10,
+    paddingTop: 40,
+    height: 100,
     paddingHorizontal: 16,
     paddingVertical: 12,
     flexDirection: "row",
@@ -253,56 +192,6 @@ const styles = StyleSheet.create({
   placeholder: {
     width: 32,
   },
-  tabContainer: {
-    paddingHorizontal: 16,
-    paddingTop: 16,
-    paddingBottom: 8,
-    borderBottomWidth: 1,
-    borderBottomColor: '#F0F0F0',
-  },
-  tabWrapper: {
-    flexDirection: 'row',
-    justifyContent: 'space-around',
-  },
-  tab: {
-    flex: 1,
-    paddingVertical: 12,
-    paddingHorizontal: 16,
-    marginHorizontal: 8,
-    borderRadius: 25,
-    position: 'relative',
-    alignItems: 'center',
-    flexDirection: 'row',
-    justifyContent: 'center',
-    backgroundColor: '#F8F9FA',
-  },
-  tabIcon: {
-    marginRight: 6,
-  },
-  tabText: {
-    fontSize: Typography.fontSize.sm,
-    fontFamily: Typography.fontFamily.semiBold,
-    textAlign: 'center',
-  },
-  activeTab: {
-    backgroundColor: '#FFF5F0',
-    borderWidth: 1,
-    borderColor: '#FF6B35',
-  },
-  activeTabText: {
-    color: '#FF6B35',
-    fontFamily: Typography.fontFamily.bold,
-  },
-  tabIndicator: {
-    position: 'absolute',
-    bottom: -8,
-    left: '50%',
-    transform: [{ translateX: -10 }],
-    width: 20,
-    height: 3,
-    backgroundColor: '#FF6B35',
-    borderRadius: 2,
-  },
   listContainer: {
     padding: 16,
   },
@@ -328,13 +217,22 @@ const styles = StyleSheet.create({
   },
   dealImageContainer: {
     width: 120,
-    height: 80,
+    height: 100,
     overflow: 'hidden',
     position: 'relative',
+    borderRadius: 12,
+    backgroundColor: '#F5F5F5',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.1,
+    shadowRadius: 2,
+    elevation: 2,
+    margin: 8,
   },
   dealImage: {
     width: '100%',
     height: '100%',
+    borderRadius: 12,
   },
   titleContainer: {
     flex: 1,
